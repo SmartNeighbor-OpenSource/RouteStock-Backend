@@ -1,0 +1,22 @@
+services:
+  routestock-db:
+    image: postgres:16
+    container_name: routestock-db
+    environment:
+      POSTGRES_DB: routestock
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      # Host 5544 -> container 5432 to avoid clashing with native PostgreSQL/other
+      # services already listening on 5432/5433 on this machine.
+      - "5544:5432"
+    volumes:
+      - routestock-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d routestock"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  routestock-pgdata:

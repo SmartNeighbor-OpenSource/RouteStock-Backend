@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+*.iml
+build
+.gradle
+HELP.md
+BOUNDED_CONTEXTS.md
+.env
+.env.*
+!.env.example
+compose.yaml
+Dockerfile
+.dockerignore
+out
+bin
+.vscode

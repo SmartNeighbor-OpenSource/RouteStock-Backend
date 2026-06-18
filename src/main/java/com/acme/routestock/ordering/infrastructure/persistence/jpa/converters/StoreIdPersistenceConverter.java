@@ -1,0 +1,19 @@
+package com.acme.routestock.ordering.infrastructure.persistence.jpa.converters;
+
+import com.acme.routestock.ordering.domain.model.valueobjects.StoreId;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
+
+@Converter(autoApply = false)
+public class StoreIdPersistenceConverter implements AttributeConverter<StoreId, Long> {
+
+    @Override
+    public Long convertToDatabaseColumn(StoreId storeId) {
+        return storeId == null ? null : storeId.value();
+    }
+
+    @Override
+    public StoreId convertToEntityAttribute(Long dbData) {
+        return dbData == null ? null : new StoreId(dbData);
+    }
+}
