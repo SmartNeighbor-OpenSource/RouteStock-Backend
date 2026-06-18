@@ -2,8 +2,14 @@
 .gitignore
 .idea
 *.iml
+target
 build
 .gradle
+gradle
+gradlew
+gradlew.bat
+build.gradle
+settings.gradle
 HELP.md
 BOUNDED_CONTEXTS.md
 .env
