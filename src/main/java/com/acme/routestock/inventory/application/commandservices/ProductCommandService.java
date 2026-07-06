@@ -7,6 +7,7 @@ import com.acme.routestock.inventory.domain.model.commands.UpdateProductPriceCom
 import com.acme.routestock.inventory.domain.model.commands.UpdateProductStockCommand;
 import com.acme.routestock.shared.application.result.ApplicationError;
 import com.acme.routestock.shared.application.result.Result;
+import com.acme.routestock.inventory.domain.model.commands.UpdateProductCommand;
 
 public interface ProductCommandService {
     Result<Product, ApplicationError> handle(AddProductToInventoryCommand command);
@@ -16,4 +17,6 @@ public interface ProductCommandService {
     Result<Product, ApplicationError> handle(UpdateProductStockCommand command);
 
     Result<Boolean, ApplicationError> handle(DeleteProductCommand command);
+
+    Result<Product, ApplicationError> handle(UpdateProductCommand command);
 }

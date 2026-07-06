@@ -1,5 +1,6 @@
 package com.acme.routestock.inventory.application.internal.commandservices;
 
+import com.acme.routestock.inventory.domain.model.commands.UpdateProductCommand;
 import com.acme.routestock.commerce.interfaces.acl.CommerceContextFacade;
 import com.acme.routestock.inventory.application.commandservices.ProductCommandService;
 import com.acme.routestock.inventory.domain.model.aggregates.Product;
@@ -82,6 +83,23 @@ public class ProductCommandServiceImpl implements ProductCommandService {
             return Result.success(true);
         } catch (Exception e) {
             return Result.failure(ApplicationError.unexpected("Product deletion", e.getMessage()));
+        }
+    }
+
+    @Override
+    public Result<Product, ApplicationError> handle(UpdateProductCommand command) {
+        try {
+            var existing = productRepository.findById(command.productId());
+            if (existing.isEmpty()) {
+                return Result.failure(ApplicationError.notFound("Product", command.productId().toString()));
+            }
+            var product = existing.get();
+            product.updateDetails(command.name(), command.description(), command.price(), command.currency(), command.stock());
+            return Result.success(productRepository.save(product));
+        } catch (IllegalArgumentException e) {
+            return Result.failure(ApplicationError.validationError("Product", e.getMessage()));
+        } catch (Exception e) {
+            return Result.failure(ApplicationError.unexpected("Product update", e.getMessage()));
         }
     }
 }

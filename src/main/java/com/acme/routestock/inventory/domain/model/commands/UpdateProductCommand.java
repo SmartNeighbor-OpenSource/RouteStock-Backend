@@ -1,4 +1,11 @@
 package com.acme.routestock.inventory.domain.model.commands;
 
-public class UpdateProductCommand {
+import java.math.BigDecimal;
+
+public record UpdateProductCommand(Long productId,
+                                   String name,
+                                   String description,
+                                   BigDecimal price,
+                                   String currency,
+                                   int stock) {
 }

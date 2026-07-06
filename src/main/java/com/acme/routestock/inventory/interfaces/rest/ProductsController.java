@@ -11,9 +11,11 @@ import com.acme.routestock.inventory.domain.model.queries.SearchProductsByNameQu
 import com.acme.routestock.inventory.interfaces.rest.resources.AddProductResource;
 import com.acme.routestock.inventory.interfaces.rest.resources.ProductResource;
 import com.acme.routestock.inventory.interfaces.rest.resources.UpdateProductPriceResource;
+import com.acme.routestock.inventory.interfaces.rest.resources.UpdateProductResource;
 import com.acme.routestock.inventory.interfaces.rest.resources.UpdateProductStockResource;
 import com.acme.routestock.inventory.interfaces.rest.transform.AddProductCommandFromResourceAssembler;
 import com.acme.routestock.inventory.interfaces.rest.transform.ProductResourceFromEntityAssembler;
+import com.acme.routestock.inventory.interfaces.rest.transform.UpdateProductCommandFromResourceAssembler;
 import com.acme.routestock.shared.application.result.ApplicationError;
 import com.acme.routestock.shared.interfaces.rest.transform.ErrorResponseAssembler;
 import com.acme.routestock.shared.interfaces.rest.transform.ResponseEntityAssembler;
@@ -47,6 +49,16 @@ public class ProductsController {
         var result = productCommandService.handle(command);
         return ResponseEntityAssembler.toResponseEntityFromResult(
                 result, ProductResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{productId}")
+    @Operation(summary = "Update product", description = "Fully updates a product's name, description, price and stock.")
+    public ResponseEntity<?> updateProduct(@PathVariable Long productId,
+                                           @Valid @RequestBody UpdateProductResource resource) {
+        var command = UpdateProductCommandFromResourceAssembler.toCommandFromResource(productId, resource);
+        var result = productCommandService.handle(command);
+        return ResponseEntityAssembler.toResponseEntityFromResult(
+                result, ProductResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.OK);
     }
 
     @PatchMapping("/{productId}/price")

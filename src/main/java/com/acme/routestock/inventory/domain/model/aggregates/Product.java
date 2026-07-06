@@ -85,4 +85,13 @@ public class Product extends AbstractDomainAggregateRoot<Product> {
         }
         return stock;
     }
+
+    public Product updateDetails(String name, String description, BigDecimal amount, String currency, int stock) {
+        this.name = requireName(name);
+        this.description = description == null ? "" : description;
+        this.price = new Money(amount, currency == null ? this.price.currency() : currency);
+        this.stock = requireStock(stock);
+        this.availability = resolveAvailability(stock);
+        return this;
+    }
 }
